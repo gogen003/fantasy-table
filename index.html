@@ -35,8 +35,17 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(console.error);
     }
+    const BASE_URL = 'https://script.google.com/macros/s/AKfycbxK0tOu-dheUlKW9XFp96ULawXZrfWUX79UicKZoT3R7niELH4LI3qr2UZ-_H0D_yD6/exec';
     const iframe = document.getElementById('app');
     const splash = document.getElementById('splash');
+
+    window.addEventListener('message', function(e) {
+      if (e.data && e.data.type === 'FT_NAVIGATE') {
+        const view = e.data.view;
+        iframe.src = BASE_URL + (view === 'community' ? '?view=community&embed=app' : '?embed=app');
+      }
+    });
+
     iframe.addEventListener('load', () => {
       setTimeout(() => splash.classList.add('hidden'), 300);
     });
