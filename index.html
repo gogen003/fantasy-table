@@ -10,18 +10,9 @@
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #101216; overflow: hidden; }
     iframe { border: 0; width: 100%; height: 100%; display: block; }
-    #splash {
-      position: fixed; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; background: #101216;
-      color: #f2d58b; font-family: Georgia, serif; z-index: 10;
-      transition: opacity .4s ease;
-    }
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #101216; color: #f2d58b; font-family: Georgia, serif; z-index: 10; transition: opacity .4s ease; }
     #splash.hidden { opacity: 0; pointer-events: none; }
-    .spin {
-      width: 42px; height: 42px; border: 4px solid #2a303b;
-      border-top-color: #6cb6ff; border-radius: 50%;
-      animation: spin 1s linear infinite; margin-top: 16px;
-    }
+    .spin { width: 42px; height: 42px; border: 4px solid #2a303b; border-top-color: #6cb6ff; border-radius: 50%; animation: spin 1s linear infinite; margin-top: 16px; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -30,25 +21,19 @@
     <h2>🎲 Fantasy Table</h2>
     <div class="spin"></div>
   </div>
-  <iframe id="app" src="https://script.google.com/macros/s/AKfycbxK0tOu-dheUlKW9XFp96ULawXZrfWUX79UicKZoT3R7niELH4LI3qr2UZ-_H0D_yD6/exec?embed=app" allow="clipboard-read; clipboard-write"></iframe>
+  <iframe id="app" src="https://script.google.com/macros/s/1KkcJr4bYiMtLWefFiVM6hyYjbCoFegEcN0QSW807VaM/exec?embed=pwa" allow="clipboard-read; clipboard-write"></iframe>
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(console.error);
-    }
-    const BASE_URL = 'https://script.google.com/macros/s/AKfycbxK0tOu-dheUlKW9XFp96ULawXZrfWUX79UicKZoT3R7niELH4LI3qr2UZ-_H0D_yD6/exec';
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);
+    const BASE_URL = 'https://script.google.com/macros/s/1KkcJr4bYiMtLWefFiVM6hyYjbCoFegEcN0QSW807VaM/exec';
     const iframe = document.getElementById('app');
     const splash = document.getElementById('splash');
-
     window.addEventListener('message', function(e) {
       if (e.data && e.data.type === 'FT_NAVIGATE') {
         const view = e.data.view;
-        iframe.src = BASE_URL + (view === 'community' ? '?view=community&embed=app' : '?embed=app');
+        iframe.src = BASE_URL + (view === 'community' ? '?view=community&embed=pwa' : '?embed=pwa');
       }
     });
-
-    iframe.addEventListener('load', () => {
-      setTimeout(() => splash.classList.add('hidden'), 300);
-    });
+    iframe.addEventListener('load', () => setTimeout(() => splash.classList.add('hidden'), 300));
   </script>
 </body>
 </html>
