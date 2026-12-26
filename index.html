@@ -67,14 +67,14 @@
     if (!loaded) fallback.style.display = 'block';
   }, 10000);
 
-  window.addEventListener('message', function(e) {
-    if (!e.data || e.data.type !== 'FT_NAVIGATE') return;
-    var v = e.data.view;
-    var url = BASE_URL + '?embed=pwa';
-    if (v === 'community') url = BASE_URL + '?view=community&embed=pwa';
-    else if (v === 'games') url = BASE_URL + '?view=games&embed=pwa';
-    iframe.src = url;
-  });
+window.addEventListener('message', function(e) {
+  if (!e.data || e.data.type !== 'FT_NAVIGATE') return;
+  var v = e.data.view;
+  var url = BASE_URL + '?embed=pwa';
+  if (v === 'community') url = BASE_URL + '?view=community&embed=pwa';
+  else if (v === 'games') url = BASE_URL + '?view=games&embed=pwa';
+  iframe.src = url;
+});
 </script>
 </body>
 </html>
