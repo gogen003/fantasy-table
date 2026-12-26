@@ -68,12 +68,17 @@
       if (!loaded) fallback.style.display = 'block';
     }, 10000);
 
-    window.addEventListener('message', function(e) {
-      if (e.data && e.data.type === 'FT_NAVIGATE') {
-        const view = e.data.view;
-        iframe.src = BASE_URL + (view === 'community' ? '?view=community&embed=pwa' : '?embed=pwa');
-      }
-    });
+window.addEventListener('message', function(e) {
+  if (!e.data || e.data.type !== 'FT_NAVIGATE') return;
+  var v = e.data.view;
+  var base = ...; // ваш базовый URL веб-приложения
+  var url = base;
+  if (v === 'community') url += '?view=community&embed=pwa';
+  else if (v === 'games') url += '?view=games&embed=pwa';
+  else url += '?embed=pwa';
+  iframe.src = url;
+  // обновите активный пункт нижнего меню, если оно есть
+});
   </script>
 </body>
 </html>
