@@ -44,41 +44,37 @@
   <!-- Замените ВАШ_ID на ID вашего веб-приложения Apps Script -->
   <iframe id="app" src="https://script.google.com/macros/s/AKfycbxK0tOu-dheUlKW9XFp96ULawXZrfWUX79UicKZoT3R7niELH4LI3qr2UZ-_H0D_yD6/exec?embed=pwa" allow="clipboard-read; clipboard-write"></iframe>
 
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(console.error);
-    }
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(console.error);
+  }
 
-    // Замените ВАШ_ID на тот же ID развёртывания Apps Script (URL заканчивается на /exec)
-    const BASE_URL = 'https://script.google.com/macros/s/AKfycbxK0tOu-dheUlKW9XFp96ULawXZrfWUX79UicKZoT3R7niELH4LI3qr2UZ-_H0D_yD6/exec';
-    const iframe = document.getElementById('app');
-    const splash = document.getElementById('splash');
-    const fallback = document.getElementById('fallback');
-    const directLink = document.getElementById('directLink');
+  const BASE_URL = 'https://script.google.com/macros/s/AKfycbxK0tOu-dheUlKW9XFp96ULawXZrfWUX79UicKZoT3R7niELH4LI3qr2UZ-_H0D_yD6/exec';
+  const iframe = document.getElementById('app');
+  const splash = document.getElementById('splash');
+  const fallback = document.getElementById('fallback');
+  const directLink = document.getElementById('directLink');
 
-    directLink.href = BASE_URL + '?embed=pwa';
+  directLink.href = BASE_URL + '?embed=pwa';
 
-    let loaded = false;
-    iframe.addEventListener('load', () => {
-      loaded = true;
-      setTimeout(() => splash.classList.add('hidden'), 300);
-    });
+  let loaded = false;
+  iframe.addEventListener('load', () => {
+    loaded = true;
+    setTimeout(() => splash.classList.add('hidden'), 300);
+  });
 
-    setTimeout(() => {
-      if (!loaded) fallback.style.display = 'block';
-    }, 10000);
+  setTimeout(() => {
+    if (!loaded) fallback.style.display = 'block';
+  }, 10000);
 
-window.addEventListener('message', function(e) {
-  if (!e.data || e.data.type !== 'FT_NAVIGATE') return;
-  var v = e.data.view;
-  var base = ...; // ваш базовый URL веб-приложения
-  var url = base;
-  if (v === 'community') url += '?view=community&embed=pwa';
-  else if (v === 'games') url += '?view=games&embed=pwa';
-  else url += '?embed=pwa';
-  iframe.src = url;
-  // обновите активный пункт нижнего меню, если оно есть
-});
-  </script>
+  window.addEventListener('message', function(e) {
+    if (!e.data || e.data.type !== 'FT_NAVIGATE') return;
+    var v = e.data.view;
+    var url = BASE_URL + '?embed=pwa';
+    if (v === 'community') url = BASE_URL + '?view=community&embed=pwa';
+    else if (v === 'games') url = BASE_URL + '?view=games&embed=pwa';
+    iframe.src = url;
+  });
+</script>
 </body>
 </html>
